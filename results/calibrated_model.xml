@@ -1,0 +1,284 @@
+<!-- Calibrated by sim2real-sysid-bench | robot=franka_emika_panda | damping_scale=1.8493, frictionloss_scale=2.0967, armature_scale=1.7461, mass_scale=1.1801, kp_scale=0.7801, actuator_delay_ms=14.05 -->
+<mujoco model="panda scene">
+  <compiler angle="radian" meshdir="../third_party/mujoco_menagerie/franka_emika_panda/assets"/>
+
+  <option integrator="implicitfast"/>
+
+  <size nkey="1"/>
+
+  <visual>
+    <global azimuth="120" elevation="-20" offwidth="960" offheight="720"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+  </visual>
+
+  <default>
+    <default class="panda">
+      <material shininess="0.25"/>
+      <joint range="-2.8973 2.8973" armature="0.1" damping="1"/>
+      <general ctrlrange="-2.8973 2.8973" forcerange="-87 87" biastype="affine"/>
+      <default class="finger">
+        <joint type="slide" range="0 0.04" axis="0 1 0"/>
+      </default>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom type="mesh" group="3"/>
+        <default class="fingertip_pad_collision_1">
+          <geom size="0.0085 0.004 0.0085" type="box"/>
+        </default>
+        <default class="fingertip_pad_collision_2">
+          <geom size="0.003 0.002 0.003" type="box"/>
+        </default>
+        <default class="fingertip_pad_collision_3">
+          <geom size="0.003 0.002 0.003" type="box"/>
+        </default>
+        <default class="fingertip_pad_collision_4">
+          <geom size="0.003 0.002 0.0035" type="box"/>
+        </default>
+        <default class="fingertip_pad_collision_5">
+          <geom size="0.003 0.002 0.0035" type="box"/>
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    <texture type="skybox" colorspace="auto" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" colorspace="auto" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="white" class="panda"/>
+    <material name="off_white" class="panda" rgba="0.901961 0.921569 0.929412 1"/>
+    <material name="black" class="panda" rgba="0.25 0.25 0.25 1"/>
+    <material name="green" class="panda" rgba="0 1 0 1"/>
+    <material name="light_blue" class="panda" rgba="0.039216 0.541176 0.780392 1"/>
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2"/>
+    <mesh name="link0_c" content_type="model/stl" file="link0.stl"/>
+    <mesh name="link1_c" content_type="model/stl" file="link1.stl"/>
+    <mesh name="link2_c" content_type="model/stl" file="link2.stl"/>
+    <mesh name="link3_c" content_type="model/stl" file="link3.stl"/>
+    <mesh name="link4_c" content_type="model/stl" file="link4.stl"/>
+    <mesh name="link5_c0" content_type="model/obj" file="link5_collision_0.obj"/>
+    <mesh name="link5_c1" content_type="model/obj" file="link5_collision_1.obj"/>
+    <mesh name="link5_c2" content_type="model/obj" file="link5_collision_2.obj"/>
+    <mesh name="link6_c" content_type="model/stl" file="link6.stl"/>
+    <mesh name="link7_c" content_type="model/stl" file="link7.stl"/>
+    <mesh name="hand_c" content_type="model/stl" file="hand.stl"/>
+    <mesh name="link0_0" content_type="model/obj" file="link0_0.obj"/>
+    <mesh name="link0_1" content_type="model/obj" file="link0_1.obj"/>
+    <mesh name="link0_2" content_type="model/obj" file="link0_2.obj"/>
+    <mesh name="link0_3" content_type="model/obj" file="link0_3.obj"/>
+    <mesh name="link0_4" content_type="model/obj" file="link0_4.obj"/>
+    <mesh name="link0_5" content_type="model/obj" file="link0_5.obj"/>
+    <mesh name="link0_7" content_type="model/obj" file="link0_7.obj"/>
+    <mesh name="link0_8" content_type="model/obj" file="link0_8.obj"/>
+    <mesh name="link0_9" content_type="model/obj" file="link0_9.obj"/>
+    <mesh name="link0_10" content_type="model/obj" file="link0_10.obj"/>
+    <mesh name="link0_11" content_type="model/obj" file="link0_11.obj"/>
+    <mesh name="link1" content_type="model/obj" file="link1.obj"/>
+    <mesh name="link2" content_type="model/obj" file="link2.obj"/>
+    <mesh name="link3_0" content_type="model/obj" file="link3_0.obj"/>
+    <mesh name="link3_1" content_type="model/obj" file="link3_1.obj"/>
+    <mesh name="link3_2" content_type="model/obj" file="link3_2.obj"/>
+    <mesh name="link3_3" content_type="model/obj" file="link3_3.obj"/>
+    <mesh name="link4_0" content_type="model/obj" file="link4_0.obj"/>
+    <mesh name="link4_1" content_type="model/obj" file="link4_1.obj"/>
+    <mesh name="link4_2" content_type="model/obj" file="link4_2.obj"/>
+    <mesh name="link4_3" content_type="model/obj" file="link4_3.obj"/>
+    <mesh name="link5_0" content_type="model/obj" file="link5_0.obj"/>
+    <mesh name="link5_1" content_type="model/obj" file="link5_1.obj"/>
+    <mesh name="link5_2" content_type="model/obj" file="link5_2.obj"/>
+    <mesh name="link6_0" content_type="model/obj" file="link6_0.obj"/>
+    <mesh name="link6_1" content_type="model/obj" file="link6_1.obj"/>
+    <mesh name="link6_2" content_type="model/obj" file="link6_2.obj"/>
+    <mesh name="link6_3" content_type="model/obj" file="link6_3.obj"/>
+    <mesh name="link6_4" content_type="model/obj" file="link6_4.obj"/>
+    <mesh name="link6_5" content_type="model/obj" file="link6_5.obj"/>
+    <mesh name="link6_6" content_type="model/obj" file="link6_6.obj"/>
+    <mesh name="link6_7" content_type="model/obj" file="link6_7.obj"/>
+    <mesh name="link6_8" content_type="model/obj" file="link6_8.obj"/>
+    <mesh name="link6_9" content_type="model/obj" file="link6_9.obj"/>
+    <mesh name="link6_10" content_type="model/obj" file="link6_10.obj"/>
+    <mesh name="link6_11" content_type="model/obj" file="link6_11.obj"/>
+    <mesh name="link6_12" content_type="model/obj" file="link6_12.obj"/>
+    <mesh name="link6_13" content_type="model/obj" file="link6_13.obj"/>
+    <mesh name="link6_14" content_type="model/obj" file="link6_14.obj"/>
+    <mesh name="link6_15" content_type="model/obj" file="link6_15.obj"/>
+    <mesh name="link6_16" content_type="model/obj" file="link6_16.obj"/>
+    <mesh name="link7_0" content_type="model/obj" file="link7_0.obj"/>
+    <mesh name="link7_1" content_type="model/obj" file="link7_1.obj"/>
+    <mesh name="link7_2" content_type="model/obj" file="link7_2.obj"/>
+    <mesh name="link7_3" content_type="model/obj" file="link7_3.obj"/>
+    <mesh name="link7_4" content_type="model/obj" file="link7_4.obj"/>
+    <mesh name="link7_5" content_type="model/obj" file="link7_5.obj"/>
+    <mesh name="link7_6" content_type="model/obj" file="link7_6.obj"/>
+    <mesh name="link7_7" content_type="model/obj" file="link7_7.obj"/>
+    <mesh name="hand_0" content_type="model/obj" file="hand_0.obj"/>
+    <mesh name="hand_1" content_type="model/obj" file="hand_1.obj"/>
+    <mesh name="hand_2" content_type="model/obj" file="hand_2.obj"/>
+    <mesh name="hand_3" content_type="model/obj" file="hand_3.obj"/>
+    <mesh name="hand_4" content_type="model/obj" file="hand_4.obj"/>
+    <mesh name="finger_0" content_type="model/obj" file="finger_0.obj"/>
+    <mesh name="finger_1" content_type="model/obj" file="finger_1.obj"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+    <camera name="sysid_overview" target="link4" pos="1.45 -1.2 1.05" mode="targetbody" fovy="42"/>
+    <light pos="0 0 2"/>
+    <light pos="0 0 1.5" type="directional"/>
+    <body name="link0" childclass="panda">
+      <inertial pos="-0.041018 -0.00014 0.049974" quat="0.00630474 0.751245 0.00741775 0.659952" mass="0.743176" diaginertia="0.00507982 0.00457851 0.00369424"/>
+      <geom class="visual" pos="1.17961e-16 -3.33067e-16 -1.80411e-16" quat="1 0 0 0" material="off_white" mesh="link0_0"/>
+      <geom class="visual" pos="1.14492e-16 -3.19189e-16 -1.66533e-16" quat="1 0 0 0" material="black" mesh="link0_1"/>
+      <geom class="visual" quat="1 0 0 0" material="off_white" mesh="link0_2"/>
+      <geom class="visual" pos="1.21431e-16 3.60822e-16 -3.05311e-16" quat="1 0 0 0" material="black" mesh="link0_3"/>
+      <geom class="visual" pos="2.91434e-16 2.91434e-16 -2.15106e-16" quat="1 0 0 0" material="off_white" mesh="link0_4"/>
+      <geom class="visual" pos="3.95517e-16 -3.88578e-16 -2.42861e-16" quat="1 0 0 0" material="black" mesh="link0_5"/>
+      <geom class="visual" quat="1 0 0 0" material="white" mesh="link0_7"/>
+      <geom class="visual" pos="2.67147e-16 3.04932e-19 -4.71845e-16" quat="1 0 0 0" material="white" mesh="link0_8"/>
+      <geom class="visual" pos="1.56125e-16 4.57967e-16 -2.01228e-16" quat="1 0 0 0" material="black" mesh="link0_9"/>
+      <geom class="visual" pos="8.32667e-17 2.35922e-16 -1.17961e-16" quat="1 0 0 0" material="off_white" mesh="link0_10"/>
+      <geom class="visual" pos="-3.98986e-17 -2.498e-16 -1.66533e-16" quat="1 0 0 0" material="white" mesh="link0_11"/>
+      <geom class="collision" pos="2.70617e-16 8.23994e-18 -5.27356e-16" quat="1 0 0 0" mesh="link0_c"/>
+      <body name="link1" pos="0 0 0.333">
+        <inertial pos="0.003875 0.002081 -0.04762" quat="0.711549 0.00634354 -0.0131122 0.702485" mass="5.86579" diaginertia="0.834476 0.830108 0.0100596"/>
+        <joint name="joint1" armature="0.31429" damping="4.06843" frictionloss="3.35464"/>
+        <geom class="visual" material="white" mesh="link1"/>
+        <geom class="collision" mesh="link1_c"/>
+        <body name="link2" quat="0.707107 -0.707107 0 0">
+          <inertial pos="-0.003141 -0.02872 0.003495" quat="-0.168175 0.828366 -0.122878 0.520027" mass="0.763423" diaginertia="0.0366209 0.0333963 0.00322663"/>
+          <joint name="joint2" range="-1.7628 1.7628" armature="0.31429" damping="4.06843" frictionloss="3.77397"/>
+          <geom class="visual" pos="-1.43996e-20 3.05311e-16 -1.45717e-16" quat="1 0 0 0" material="white" mesh="link2"/>
+          <geom class="collision" quat="1 0 0 0" mesh="link2_c"/>
+          <body name="link3" pos="0 -0.316 0" quat="0.707107 0.707107 0 0">
+            <inertial pos="0.027518 0.039252 -0.066502" quat="0.662769 -0.00678333 0.252053 0.705096" mass="3.81" diaginertia="0.0489748 0.0489487 0.00147079"/>
+            <joint name="joint3" armature="0.261909" damping="3.32871" frictionloss="2.93531"/>
+            <geom class="visual" pos="-4.09395e-16 -2.39392e-16 3.60822e-16" quat="1 0 0 0" material="white" mesh="link3_0"/>
+            <geom class="visual" quat="1 0 0 0" material="white" mesh="link3_1"/>
+            <geom class="visual" quat="1 0 0 0" material="white" mesh="link3_2"/>
+            <geom class="visual" pos="-5.13478e-16 -5.27356e-16 2.68882e-17" quat="1 0 0 0" material="black" mesh="link3_3"/>
+            <geom class="collision" pos="-4.16334e-16 -2.32453e-16 3.53884e-16" quat="1 0 0 0" mesh="link3_c"/>
+            <body name="link4" pos="0.0825 0 0" quat="0.707107 0.707107 0 0">
+              <inertial pos="-0.05317 0.104419 0.027454" quat="0.65058 0.529822 -0.0962034 0.535518" mass="4.23399" diaginertia="0.0412551 0.0332171 0.0125325"/>
+              <joint name="joint4" range="-3.0718 -0.0698" armature="0.261909" damping="3.32871" frictionloss="2.93531"/>
+              <geom class="visual" pos="1.59595e-16 -3.81639e-16 7.11237e-17" quat="1 0 0 0" material="white" mesh="link4_0"/>
+              <geom class="visual" pos="2.77556e-16 -2.56739e-16 -1.59595e-16" quat="1 0 0 0" material="white" mesh="link4_1"/>
+              <geom class="visual" pos="3.81639e-17 -3.03577e-17 -5.96745e-16" quat="1 0 0 0" material="black" mesh="link4_2"/>
+              <geom class="visual" quat="1 0 0 0" material="white" mesh="link4_3"/>
+              <geom class="collision" quat="1 0 0 0" mesh="link4_c"/>
+              <body name="link5" pos="-0.0825 0.384 0" quat="0.707107 -0.707107 0 0">
+                <inertial pos="-0.011953 0.041065 -0.038437" quat="0.987313 -0.0121953 0.0719187 -0.141037" mass="1.44671" diaginertia="0.0433826 0.0340489 0.00948118"/>
+                <joint name="joint5" armature="0.174606" damping="2.21914" frictionloss="2.09665"/>
+                <geom class="visual" quat="1 0 0 0" material="black" mesh="link5_0"/>
+                <geom class="visual" pos="4.33681e-17 -4.57967e-16 4.996e-16" quat="1 0 0 0" material="white" mesh="link5_1"/>
+                <geom class="visual" material="white" mesh="link5_2"/>
+                <geom class="collision" pos="-3.79471e-18 -9.02056e-17 9.15934e-16" quat="1 0 0 0" mesh="link5_c0"/>
+                <geom class="collision" pos="-1.16552e-18 -1.80411e-16 2.63678e-16" quat="1 0 0 0" mesh="link5_c1"/>
+                <geom class="collision" pos="-5.96311e-19 -2.77556e-16 1.82146e-17" quat="1 0 0 0" mesh="link5_c2"/>
+                <body name="link6" quat="0.707107 0.707107 0 0">
+                  <inertial pos="0.060149 -0.014117 -0.010517" quat="0.101075 0.59332 0.0287227 0.798079" mass="1.96666" diaginertia="0.00689491 0.00508657 0.0018856"/>
+                  <joint name="joint6" range="-0.0175 3.7525" armature="0.174606" damping="1.84929" frictionloss="1.88699"/>
+                  <geom class="visual" pos="-2.25514e-16 1.37043e-16 4.59702e-17" quat="1 0 0 0" material="off_white" mesh="link6_0"/>
+                  <geom class="visual" pos="-5.55654e-19 -8.67362e-18 -3.05311e-16" quat="1 0 0 0" material="white" mesh="link6_1"/>
+                  <geom class="visual" pos="-6.38378e-16 -4.30211e-16 3.57787e-18" quat="1 0 0 0" material="black" mesh="link6_2"/>
+                  <geom class="visual" pos="-3.19189e-16 -2.77556e-16 3.81639e-17" quat="1 0 0 0" material="white" mesh="link6_3"/>
+                  <geom class="visual" pos="-4.44089e-16 -3.33067e-16 1.69407e-20" quat="1 0 0 0" material="white" mesh="link6_4"/>
+                  <geom class="visual" pos="-2.77556e-16 -2.35922e-16 -3.29597e-17" quat="1 0 0 0" material="white" mesh="link6_5"/>
+                  <geom class="visual" pos="-5.13478e-16 -5.27356e-16 1.60936e-20" quat="1 0 0 0" material="white" mesh="link6_6"/>
+                  <geom class="visual" pos="-3.60822e-16 -4.71845e-16 7.67624e-22" quat="1 0 0 0" material="light_blue" mesh="link6_7"/>
+                  <geom class="visual" pos="-6.66134e-16 -4.16334e-16 7.19978e-21" quat="1 0 0 0" material="light_blue" mesh="link6_8"/>
+                  <geom class="visual" pos="6.50521e-18 8.94467e-19 -4.64906e-16" quat="1 0 0 0" material="black" mesh="link6_9"/>
+                  <geom class="visual" pos="-5.27356e-16 -4.44089e-16 3.65918e-19" quat="1 0 0 0" material="black" mesh="link6_10"/>
+                  <geom class="visual" pos="-3.46945e-16 -3.05311e-16 4.91279e-20" quat="1 0 0 0" material="white" mesh="link6_11"/>
+                  <geom class="visual" quat="1 0 0 0" material="green" mesh="link6_12"/>
+                  <geom class="visual" quat="1 0 0 0" material="white" mesh="link6_13"/>
+                  <geom class="visual" pos="-6.59195e-17 -1.11131e-18 -3.88578e-16" quat="1 0 0 0" material="black" mesh="link6_14"/>
+                  <geom class="visual" pos="-4.44089e-16 -3.60822e-16 1.25361e-19" quat="1 0 0 0" material="black" mesh="link6_15"/>
+                  <geom class="visual" pos="-5.96745e-16 -3.59955e-17 -8.50015e-17" quat="1 0 0 0" material="white" mesh="link6_16"/>
+                  <geom class="collision" pos="-4.30211e-16 -5.81132e-17 -5.20417e-17" quat="1 0 0 0" mesh="link6_c"/>
+                  <body name="link7" pos="0.088 0 0" quat="0.707107 0.707107 0 0">
+                    <inertial pos="0.010517 -0.004252 0.061597" quat="0.992939 -0.0762041 0.0733595 -0.0537067" mass="0.867973" diaginertia="0.0150277 0.0119252 0.00533162"/>
+                    <joint name="joint7" armature="0.139685" damping="1.47943" frictionloss="1.46766"/>
+                    <geom class="visual" pos="-2.42861e-16 -2.42861e-16 -4.71845e-16" quat="1 0 0 0" material="white" mesh="link7_0"/>
+                    <geom class="visual" pos="-1.94289e-16 -5.20417e-17 -2.63678e-16" quat="1 0 0 0" material="black" mesh="link7_1"/>
+                    <geom class="visual" pos="1.66533e-16 1.66533e-16 -4.57967e-16" quat="1 0 0 0" material="black" mesh="link7_2"/>
+                    <geom class="visual" quat="1 0 0 0" material="black" mesh="link7_3"/>
+                    <geom class="visual" quat="1 0 0 0" material="black" mesh="link7_4"/>
+                    <geom class="visual" pos="-1.11022e-16 -4.02456e-16 -5.13478e-16" quat="1 0 0 0" material="black" mesh="link7_5"/>
+                    <geom class="visual" pos="-2.56739e-16 -2.56739e-16 -4.16334e-16" quat="1 0 0 0" material="black" mesh="link7_6"/>
+                    <geom class="visual" pos="-1.07997e-20 -3.79471e-19 -6.93889e-16" quat="1 0 0 0" material="white" mesh="link7_7"/>
+                    <geom class="collision" pos="-5.89806e-17 -5.89806e-17 -4.57967e-16" quat="1 0 0 0" mesh="link7_c"/>
+                    <body name="hand" pos="0 0 0.107" quat="0.92388 0 0 -0.382683">
+                      <inertial pos="-0.01 0 0.03" mass="0.861456" diaginertia="0.001 0.0025 0.0017"/>
+                      <geom class="visual" quat="1 0 0 0" material="off_white" mesh="hand_0"/>
+                      <geom class="visual" quat="1 0 0 0" material="black" mesh="hand_1"/>
+                      <geom class="visual" quat="1 0 0 0" material="black" mesh="hand_2"/>
+                      <geom class="visual" quat="1 0 0 0" material="white" mesh="hand_3"/>
+                      <geom class="visual" quat="1 0 0 0" material="off_white" mesh="hand_4"/>
+                      <geom class="collision" quat="1 0 0 0" mesh="hand_c"/>
+                      <body name="left_finger" pos="0 0 0.0584">
+                        <inertial pos="0 0 0" mass="0.0177012" diaginertia="2.375e-06 2.375e-06 7.5e-07"/>
+                        <joint name="finger_joint1" class="finger"/>
+                        <geom class="visual" quat="1 0 0 0" material="off_white" mesh="finger_0"/>
+                        <geom class="visual" pos="8.04681e-21 -3.38271e-17 -3.19189e-16" quat="1 0 0 0" material="black" mesh="finger_1"/>
+                        <geom class="collision" quat="1 0 0 0" mesh="finger_0"/>
+                        <geom class="fingertip_pad_collision_1" pos="0 0.0055 0.0445"/>
+                        <geom class="fingertip_pad_collision_2" pos="0.0055 0.002 0.05"/>
+                        <geom class="fingertip_pad_collision_3" pos="-0.0055 0.002 0.05"/>
+                        <geom class="fingertip_pad_collision_4" pos="0.0055 0.002 0.0395"/>
+                        <geom class="fingertip_pad_collision_5" pos="-0.0055 0.002 0.0395"/>
+                      </body>
+                      <body name="right_finger" pos="0 0 0.0584" quat="0 0 0 1">
+                        <inertial pos="0 0 0" mass="0.0177012" diaginertia="2.375e-06 2.375e-06 7.5e-07"/>
+                        <joint name="finger_joint2" class="finger"/>
+                        <geom class="visual" quat="1 0 0 0" material="off_white" mesh="finger_0"/>
+                        <geom class="visual" pos="8.04681e-21 -3.38271e-17 -3.19189e-16" quat="1 0 0 0" material="black" mesh="finger_1"/>
+                        <geom class="collision" quat="1 0 0 0" mesh="finger_0"/>
+                        <geom class="fingertip_pad_collision_1" pos="0 0.0055 0.0445"/>
+                        <geom class="fingertip_pad_collision_2" pos="0.0055 0.002 0.05"/>
+                        <geom class="fingertip_pad_collision_3" pos="-0.0055 0.002 0.05"/>
+                        <geom class="fingertip_pad_collision_4" pos="0.0055 0.002 0.0395"/>
+                        <geom class="fingertip_pad_collision_5" pos="-0.0055 0.002 0.0395"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="link0" body2="link1"/>
+  </contact>
+
+  <tendon>
+    <fixed name="split" springlength="0">
+      <joint joint="finger_joint1" coef="0.5"/>
+      <joint joint="finger_joint2" coef="0.5"/>
+    </fixed>
+  </tendon>
+
+  <equality>
+    <joint joint1="finger_joint1" joint2="finger_joint2" solref="0.005" solimp="0.95 0.99"/>
+  </equality>
+
+  <actuator>
+    <general name="actuator1" class="panda" joint="joint1" gainprm="171.621" biasprm="0 -171.621 -18"/>
+    <general name="actuator2" class="panda" joint="joint2" ctrlrange="-1.7628 1.7628" gainprm="171.621" biasprm="0 -171.621 -18"/>
+    <general name="actuator3" class="panda" joint="joint3" gainprm="140.417" biasprm="0 -140.417 -14"/>
+    <general name="actuator4" class="panda" joint="joint4" ctrlrange="-3.0718 -0.0698" gainprm="140.417" biasprm="0 -140.417 -14"/>
+    <general name="actuator5" class="panda" joint="joint5" forcerange="-12 12" gainprm="85.8106" biasprm="0 -85.8106 -9"/>
+    <general name="actuator6" class="panda" joint="joint6" ctrlrange="-0.0175 3.7525" forcerange="-12 12" gainprm="85.8106" biasprm="0 -85.8106 -9"/>
+    <general name="actuator7" class="panda" joint="joint7" forcerange="-12 12" gainprm="62.4077" biasprm="0 -62.4077 -7"/>
+    <general name="actuator8" class="panda" tendon="split" ctrlrange="0 255" forcerange="-100 100" gainprm="0.0156863" biasprm="0 -100 -10"/>
+  </actuator>
+
+  <keyframe>
+    <key name="home" qpos="0 0 0 -1.57079 0 1.57079 -0.7853 0.04 0.04" ctrl="0 0 0 -1.57079 0 1.57079 -0.7853 255"/>
+  </keyframe>
+</mujoco>

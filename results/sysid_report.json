@@ -1,0 +1,685 @@
+{
+  "robot": "franka_emika_panda",
+  "n_dof": 7,
+  "duration_s": 4.0,
+  "control_dt_s": 0.01,
+  "physics_dt_s": 0.002,
+  "true_params": {
+    "damping_scale": 1.85,
+    "frictionloss_scale": 2.1,
+    "armature_scale": 1.75,
+    "mass_scale": 1.18,
+    "kp_scale": 0.78,
+    "actuator_delay_ms": 14.0
+  },
+  "nominal_held_out_rmse": {
+    "q_rmse_deg": 3.3106,
+    "dq_rmse_deg_s": 17.1257,
+    "tau_rmse_nm": 6.1867
+  },
+  "representative_export": {
+    "noise_level": 0.01,
+    "seed": 42,
+    "params": {
+      "damping_scale": 1.84929,
+      "frictionloss_scale": 2.09665,
+      "armature_scale": 1.74606,
+      "mass_scale": 1.18008,
+      "kp_scale": 0.7801,
+      "actuator_delay_ms": 14.05282
+    },
+    "calibrated_model_xml": "results/calibrated_model.xml",
+    "xml_compile_verified": true
+  },
+  "summary_by_noise": [
+    {
+      "noise_level": 0.0,
+      "noise_pct": 0.0,
+      "n_seeds": 3,
+      "held_out_q_rmse_deg_mean": 0.0007,
+      "held_out_q_rmse_deg_std": 0.0,
+      "held_out_dq_rmse_deg_s_mean": 0.0049,
+      "held_out_tau_rmse_nm_mean": 0.0016,
+      "q_improvement_pct_mean": 99.98,
+      "dq_improvement_pct_mean": 99.97,
+      "tau_improvement_pct_mean": 99.97,
+      "param_est_mean": {
+        "damping_scale": 1.8504,
+        "frictionloss_scale": 2.0999,
+        "armature_scale": 1.7479,
+        "mass_scale": 1.18,
+        "kp_scale": 0.78,
+        "actuator_delay_ms": 13.9997
+      },
+      "param_est_std": {
+        "damping_scale": 0.0,
+        "frictionloss_scale": 0.0,
+        "armature_scale": 0.0,
+        "mass_scale": 0.0,
+        "kp_scale": 0.0,
+        "actuator_delay_ms": 0.0
+      },
+      "param_error_pct_mean": {
+        "damping_scale": 0.02,
+        "frictionloss_scale": 0.0,
+        "armature_scale": 0.12,
+        "mass_scale": 0.0,
+        "kp_scale": 0.0,
+        "actuator_delay_ms": 0.0
+      },
+      "param_error_pct_std": {
+        "damping_scale": 0.0,
+        "frictionloss_scale": 0.0,
+        "armature_scale": 0.0,
+        "mass_scale": 0.0,
+        "kp_scale": 0.0,
+        "actuator_delay_ms": 0.0
+      },
+      "mean_param_error_pct": 0.02
+    },
+    {
+      "noise_level": 0.01,
+      "noise_pct": 1.0,
+      "n_seeds": 3,
+      "held_out_q_rmse_deg_mean": 0.0028,
+      "held_out_q_rmse_deg_std": 0.0014,
+      "held_out_dq_rmse_deg_s_mean": 0.013,
+      "held_out_tau_rmse_nm_mean": 0.017,
+      "q_improvement_pct_mean": 99.92,
+      "dq_improvement_pct_mean": 99.93,
+      "tau_improvement_pct_mean": 99.72,
+      "param_est_mean": {
+        "damping_scale": 1.8458,
+        "frictionloss_scale": 2.0942,
+        "armature_scale": 1.7452,
+        "mass_scale": 1.1793,
+        "kp_scale": 0.7794,
+        "actuator_delay_ms": 14.0207
+      },
+      "param_est_std": {
+        "damping_scale": 0.0031,
+        "frictionloss_scale": 0.0019,
+        "armature_scale": 0.0006,
+        "mass_scale": 0.0007,
+        "kp_scale": 0.0005,
+        "actuator_delay_ms": 0.0235
+      },
+      "param_error_pct_mean": {
+        "damping_scale": 0.23,
+        "frictionloss_scale": 0.28,
+        "armature_scale": 0.28,
+        "mass_scale": 0.07,
+        "kp_scale": 0.09,
+        "actuator_delay_ms": 0.16
+      },
+      "param_error_pct_std": {
+        "damping_scale": 0.16,
+        "frictionloss_scale": 0.09,
+        "armature_scale": 0.04,
+        "mass_scale": 0.05,
+        "kp_scale": 0.06,
+        "actuator_delay_ms": 0.16
+      },
+      "mean_param_error_pct": 0.19
+    },
+    {
+      "noise_level": 0.03,
+      "noise_pct": 3.0,
+      "n_seeds": 3,
+      "held_out_q_rmse_deg_mean": 0.0083,
+      "held_out_q_rmse_deg_std": 0.0013,
+      "held_out_dq_rmse_deg_s_mean": 0.0342,
+      "held_out_tau_rmse_nm_mean": 0.0732,
+      "q_improvement_pct_mean": 99.75,
+      "dq_improvement_pct_mean": 99.8,
+      "tau_improvement_pct_mean": 98.82,
+      "param_est_mean": {
+        "damping_scale": 1.8814,
+        "frictionloss_scale": 2.1089,
+        "armature_scale": 1.7569,
+        "mass_scale": 1.1841,
+        "kp_scale": 0.7821,
+        "actuator_delay_ms": 13.9306
+      },
+      "param_est_std": {
+        "damping_scale": 0.024,
+        "frictionloss_scale": 0.0022,
+        "armature_scale": 0.0102,
+        "mass_scale": 0.001,
+        "kp_scale": 0.0011,
+        "actuator_delay_ms": 0.1134
+      },
+      "param_error_pct_mean": {
+        "damping_scale": 1.7,
+        "frictionloss_scale": 0.42,
+        "armature_scale": 0.41,
+        "mass_scale": 0.35,
+        "kp_scale": 0.27,
+        "actuator_delay_ms": 0.78
+      },
+      "param_error_pct_std": {
+        "damping_scale": 1.3,
+        "frictionloss_scale": 0.11,
+        "armature_scale": 0.56,
+        "mass_scale": 0.09,
+        "kp_scale": 0.15,
+        "actuator_delay_ms": 0.55
+      },
+      "mean_param_error_pct": 0.66
+    }
+  ],
+  "unidentifiability_ranking": [
+    {
+      "param": "damping_scale",
+      "error_pct_at_max_noise": 1.7,
+      "error_std_at_max_noise": 1.3,
+      "error_pct_at_zero_noise": 0.02,
+      "sensitivity_norm_zero_noise": 6.86
+    },
+    {
+      "param": "actuator_delay_ms",
+      "error_pct_at_max_noise": 0.78,
+      "error_std_at_max_noise": 0.55,
+      "error_pct_at_zero_noise": 0.0,
+      "sensitivity_norm_zero_noise": 8.458
+    },
+    {
+      "param": "frictionloss_scale",
+      "error_pct_at_max_noise": 0.42,
+      "error_std_at_max_noise": 0.11,
+      "error_pct_at_zero_noise": 0.0,
+      "sensitivity_norm_zero_noise": 8.177
+    },
+    {
+      "param": "armature_scale",
+      "error_pct_at_max_noise": 0.41,
+      "error_std_at_max_noise": 0.56,
+      "error_pct_at_zero_noise": 0.12,
+      "sensitivity_norm_zero_noise": 4.935
+    },
+    {
+      "param": "mass_scale",
+      "error_pct_at_max_noise": 0.35,
+      "error_std_at_max_noise": 0.09,
+      "error_pct_at_zero_noise": 0.0,
+      "sensitivity_norm_zero_noise": 11.024
+    },
+    {
+      "param": "kp_scale",
+      "error_pct_at_max_noise": 0.27,
+      "error_std_at_max_noise": 0.15,
+      "error_pct_at_zero_noise": 0.0,
+      "sensitivity_norm_zero_noise": 48.401
+    }
+  ],
+  "runs": [
+    {
+      "noise_level": 0.0,
+      "noise_pct": 0.0,
+      "seed": 42,
+      "estimated_params": {
+        "damping_scale": 1.8504,
+        "frictionloss_scale": 2.09993,
+        "armature_scale": 1.7479,
+        "mass_scale": 1.18003,
+        "kp_scale": 0.78003,
+        "actuator_delay_ms": 13.99975
+      },
+      "param_error_pct": {
+        "damping_scale": 0.02,
+        "frictionloss_scale": 0.0,
+        "armature_scale": 0.12,
+        "mass_scale": 0.0,
+        "kp_scale": 0.0,
+        "actuator_delay_ms": 0.0
+      },
+      "mean_param_error_pct": 0.02,
+      "held_out_rmse": {
+        "q_rmse_deg": 0.0007,
+        "dq_rmse_deg_s": 0.0049,
+        "tau_rmse_nm": 0.0016
+      },
+      "held_out_improvement_pct": {
+        "q_rmse_deg": 99.98,
+        "dq_rmse_deg_s": 99.97,
+        "tau_rmse_nm": 99.97
+      },
+      "optimizer_stats": {
+        "stage1_loss": 0.006424,
+        "stage2_loss": 7.1e-05,
+        "stage1_nfev": 912,
+        "stage2_nfev": 10,
+        "jacobian_condition_number": 13.02,
+        "param_sensitivity_norms": {
+          "damping_scale": 6.86,
+          "frictionloss_scale": 8.177,
+          "armature_scale": 4.935,
+          "mass_scale": 11.024,
+          "kp_scale": 48.401,
+          "actuator_delay_ms": 8.458
+        },
+        "max_collinear_pair": [
+          "damping_scale",
+          "kp_scale",
+          0.8461
+        ]
+      }
+    },
+    {
+      "noise_level": 0.0,
+      "noise_pct": 0.0,
+      "seed": 43,
+      "estimated_params": {
+        "damping_scale": 1.85039,
+        "frictionloss_scale": 2.09993,
+        "armature_scale": 1.7479,
+        "mass_scale": 1.18003,
+        "kp_scale": 0.78003,
+        "actuator_delay_ms": 13.99974
+      },
+      "param_error_pct": {
+        "damping_scale": 0.02,
+        "frictionloss_scale": 0.0,
+        "armature_scale": 0.12,
+        "mass_scale": 0.0,
+        "kp_scale": 0.0,
+        "actuator_delay_ms": 0.0
+      },
+      "mean_param_error_pct": 0.02,
+      "held_out_rmse": {
+        "q_rmse_deg": 0.0007,
+        "dq_rmse_deg_s": 0.0049,
+        "tau_rmse_nm": 0.0016
+      },
+      "held_out_improvement_pct": {
+        "q_rmse_deg": 99.98,
+        "dq_rmse_deg_s": 99.97,
+        "tau_rmse_nm": 99.97
+      },
+      "optimizer_stats": {
+        "stage1_loss": 0.005009,
+        "stage2_loss": 7.1e-05,
+        "stage1_nfev": 912,
+        "stage2_nfev": 9,
+        "jacobian_condition_number": 13.02,
+        "param_sensitivity_norms": {
+          "damping_scale": 6.86,
+          "frictionloss_scale": 8.177,
+          "armature_scale": 4.935,
+          "mass_scale": 11.024,
+          "kp_scale": 48.401,
+          "actuator_delay_ms": 8.458
+        },
+        "max_collinear_pair": [
+          "damping_scale",
+          "kp_scale",
+          0.8461
+        ]
+      }
+    },
+    {
+      "noise_level": 0.0,
+      "noise_pct": 0.0,
+      "seed": 44,
+      "estimated_params": {
+        "damping_scale": 1.8504,
+        "frictionloss_scale": 2.09993,
+        "armature_scale": 1.7479,
+        "mass_scale": 1.18003,
+        "kp_scale": 0.78003,
+        "actuator_delay_ms": 13.99975
+      },
+      "param_error_pct": {
+        "damping_scale": 0.02,
+        "frictionloss_scale": 0.0,
+        "armature_scale": 0.12,
+        "mass_scale": 0.0,
+        "kp_scale": 0.0,
+        "actuator_delay_ms": 0.0
+      },
+      "mean_param_error_pct": 0.02,
+      "held_out_rmse": {
+        "q_rmse_deg": 0.0007,
+        "dq_rmse_deg_s": 0.0049,
+        "tau_rmse_nm": 0.0016
+      },
+      "held_out_improvement_pct": {
+        "q_rmse_deg": 99.98,
+        "dq_rmse_deg_s": 99.97,
+        "tau_rmse_nm": 99.97
+      },
+      "optimizer_stats": {
+        "stage1_loss": 0.003557,
+        "stage2_loss": 7.1e-05,
+        "stage1_nfev": 912,
+        "stage2_nfev": 10,
+        "jacobian_condition_number": 13.02,
+        "param_sensitivity_norms": {
+          "damping_scale": 6.86,
+          "frictionloss_scale": 8.177,
+          "armature_scale": 4.935,
+          "mass_scale": 11.024,
+          "kp_scale": 48.401,
+          "actuator_delay_ms": 8.458
+        },
+        "max_collinear_pair": [
+          "damping_scale",
+          "kp_scale",
+          0.8461
+        ]
+      }
+    },
+    {
+      "noise_level": 0.01,
+      "noise_pct": 1.0,
+      "seed": 42,
+      "estimated_params": {
+        "damping_scale": 1.84929,
+        "frictionloss_scale": 2.09665,
+        "armature_scale": 1.74606,
+        "mass_scale": 1.18008,
+        "kp_scale": 0.7801,
+        "actuator_delay_ms": 14.05282
+      },
+      "param_error_pct": {
+        "damping_scale": 0.04,
+        "frictionloss_scale": 0.16,
+        "armature_scale": 0.23,
+        "mass_scale": 0.01,
+        "kp_scale": 0.01,
+        "actuator_delay_ms": 0.38
+      },
+      "mean_param_error_pct": 0.14,
+      "held_out_rmse": {
+        "q_rmse_deg": 0.0021,
+        "dq_rmse_deg_s": 0.014,
+        "tau_rmse_nm": 0.006
+      },
+      "held_out_improvement_pct": {
+        "q_rmse_deg": 99.94,
+        "dq_rmse_deg_s": 99.92,
+        "tau_rmse_nm": 99.9
+      },
+      "optimizer_stats": {
+        "stage1_loss": 0.007909,
+        "stage2_loss": 0.0047,
+        "stage1_nfev": 912,
+        "stage2_nfev": 7,
+        "jacobian_condition_number": 13.72,
+        "param_sensitivity_norms": {
+          "damping_scale": 6.86,
+          "frictionloss_scale": 8.176,
+          "armature_scale": 4.935,
+          "mass_scale": 10.826,
+          "kp_scale": 48.383,
+          "actuator_delay_ms": 8.457
+        },
+        "max_collinear_pair": [
+          "damping_scale",
+          "kp_scale",
+          0.8463
+        ]
+      }
+    },
+    {
+      "noise_level": 0.01,
+      "noise_pct": 1.0,
+      "seed": 43,
+      "estimated_params": {
+        "damping_scale": 1.84621,
+        "frictionloss_scale": 2.09213,
+        "armature_scale": 1.74457,
+        "mass_scale": 1.17941,
+        "kp_scale": 0.77909,
+        "actuator_delay_ms": 13.99751
+      },
+      "param_error_pct": {
+        "damping_scale": 0.2,
+        "frictionloss_scale": 0.37,
+        "armature_scale": 0.31,
+        "mass_scale": 0.05,
+        "kp_scale": 0.12,
+        "actuator_delay_ms": 0.02
+      },
+      "mean_param_error_pct": 0.18,
+      "held_out_rmse": {
+        "q_rmse_deg": 0.0047,
+        "dq_rmse_deg_s": 0.0144,
+        "tau_rmse_nm": 0.0158
+      },
+      "held_out_improvement_pct": {
+        "q_rmse_deg": 99.86,
+        "dq_rmse_deg_s": 99.92,
+        "tau_rmse_nm": 99.74
+      },
+      "optimizer_stats": {
+        "stage1_loss": 0.006109,
+        "stage2_loss": 0.004669,
+        "stage1_nfev": 912,
+        "stage2_nfev": 6,
+        "jacobian_condition_number": 13.06,
+        "param_sensitivity_norms": {
+          "damping_scale": 6.863,
+          "frictionloss_scale": 8.186,
+          "armature_scale": 4.936,
+          "mass_scale": 10.9,
+          "kp_scale": 48.45,
+          "actuator_delay_ms": 8.458
+        },
+        "max_collinear_pair": [
+          "damping_scale",
+          "kp_scale",
+          0.8472
+        ]
+      }
+    },
+    {
+      "noise_level": 0.01,
+      "noise_pct": 1.0,
+      "seed": 44,
+      "estimated_params": {
+        "damping_scale": 1.8418,
+        "frictionloss_scale": 2.09378,
+        "armature_scale": 1.74483,
+        "mass_scale": 1.17832,
+        "kp_scale": 0.77889,
+        "actuator_delay_ms": 14.01167
+      },
+      "param_error_pct": {
+        "damping_scale": 0.44,
+        "frictionloss_scale": 0.3,
+        "armature_scale": 0.3,
+        "mass_scale": 0.14,
+        "kp_scale": 0.14,
+        "actuator_delay_ms": 0.08
+      },
+      "mean_param_error_pct": 0.23,
+      "held_out_rmse": {
+        "q_rmse_deg": 0.0015,
+        "dq_rmse_deg_s": 0.0107,
+        "tau_rmse_nm": 0.0292
+      },
+      "held_out_improvement_pct": {
+        "q_rmse_deg": 99.95,
+        "dq_rmse_deg_s": 99.94,
+        "tau_rmse_nm": 99.53
+      },
+      "optimizer_stats": {
+        "stage1_loss": 0.006815,
+        "stage2_loss": 0.004889,
+        "stage1_nfev": 912,
+        "stage2_nfev": 5,
+        "jacobian_condition_number": 13.53,
+        "param_sensitivity_norms": {
+          "damping_scale": 6.866,
+          "frictionloss_scale": 8.188,
+          "armature_scale": 4.938,
+          "mass_scale": 10.843,
+          "kp_scale": 48.502,
+          "actuator_delay_ms": 8.458
+        },
+        "max_collinear_pair": [
+          "damping_scale",
+          "kp_scale",
+          0.8471
+        ]
+      }
+    },
+    {
+      "noise_level": 0.03,
+      "noise_pct": 3.0,
+      "seed": 42,
+      "estimated_params": {
+        "damping_scale": 1.87793,
+        "frictionloss_scale": 2.10681,
+        "armature_scale": 1.77125,
+        "mass_scale": 1.18319,
+        "kp_scale": 0.78116,
+        "actuator_delay_ms": 13.78307
+      },
+      "param_error_pct": {
+        "damping_scale": 1.51,
+        "frictionloss_scale": 0.32,
+        "armature_scale": 1.21,
+        "mass_scale": 0.27,
+        "kp_scale": 0.15,
+        "actuator_delay_ms": 1.55
+      },
+      "mean_param_error_pct": 0.83,
+      "held_out_rmse": {
+        "q_rmse_deg": 0.0091,
+        "dq_rmse_deg_s": 0.0331,
+        "tau_rmse_nm": 0.0538
+      },
+      "held_out_improvement_pct": {
+        "q_rmse_deg": 99.73,
+        "dq_rmse_deg_s": 99.81,
+        "tau_rmse_nm": 99.13
+      },
+      "optimizer_stats": {
+        "stage1_loss": 0.014674,
+        "stage2_loss": 0.014055,
+        "stage1_nfev": 912,
+        "stage2_nfev": 7,
+        "jacobian_condition_number": 12.55,
+        "param_sensitivity_norms": {
+          "damping_scale": 6.844,
+          "frictionloss_scale": 8.162,
+          "armature_scale": 4.916,
+          "mass_scale": 10.922,
+          "kp_scale": 48.318,
+          "actuator_delay_ms": 8.244
+        },
+        "max_collinear_pair": [
+          "damping_scale",
+          "kp_scale",
+          0.8477
+        ]
+      }
+    },
+    {
+      "noise_level": 0.03,
+      "noise_pct": 3.0,
+      "seed": 43,
+      "estimated_params": {
+        "damping_scale": 1.91237,
+        "frictionloss_scale": 2.10796,
+        "armature_scale": 1.74963,
+        "mass_scale": 1.18552,
+        "kp_scale": 0.78371,
+        "actuator_delay_ms": 14.05877
+      },
+      "param_error_pct": {
+        "damping_scale": 3.37,
+        "frictionloss_scale": 0.38,
+        "armature_scale": 0.02,
+        "mass_scale": 0.47,
+        "kp_scale": 0.48,
+        "actuator_delay_ms": 0.42
+      },
+      "mean_param_error_pct": 0.86,
+      "held_out_rmse": {
+        "q_rmse_deg": 0.0065,
+        "dq_rmse_deg_s": 0.0402,
+        "tau_rmse_nm": 0.1057
+      },
+      "held_out_improvement_pct": {
+        "q_rmse_deg": 99.8,
+        "dq_rmse_deg_s": 99.77,
+        "tau_rmse_nm": 98.29
+      },
+      "optimizer_stats": {
+        "stage1_loss": 0.015301,
+        "stage2_loss": 0.014433,
+        "stage1_nfev": 912,
+        "stage2_nfev": 7,
+        "jacobian_condition_number": 7.87,
+        "param_sensitivity_norms": {
+          "damping_scale": 6.829,
+          "frictionloss_scale": 8.191,
+          "armature_scale": 4.899,
+          "mass_scale": 10.986,
+          "kp_scale": 48.107,
+          "actuator_delay_ms": 8.45
+        },
+        "max_collinear_pair": [
+          "damping_scale",
+          "kp_scale",
+          0.8489
+        ]
+      }
+    },
+    {
+      "noise_level": 0.03,
+      "noise_pct": 3.0,
+      "seed": 44,
+      "estimated_params": {
+        "damping_scale": 1.8538,
+        "frictionloss_scale": 2.11202,
+        "armature_scale": 1.74977,
+        "mass_scale": 1.18366,
+        "kp_scale": 0.78144,
+        "actuator_delay_ms": 13.94984
+      },
+      "param_error_pct": {
+        "damping_scale": 0.21,
+        "frictionloss_scale": 0.57,
+        "armature_scale": 0.01,
+        "mass_scale": 0.31,
+        "kp_scale": 0.18,
+        "actuator_delay_ms": 0.36
+      },
+      "mean_param_error_pct": 0.27,
+      "held_out_rmse": {
+        "q_rmse_deg": 0.0093,
+        "dq_rmse_deg_s": 0.0292,
+        "tau_rmse_nm": 0.06
+      },
+      "held_out_improvement_pct": {
+        "q_rmse_deg": 99.72,
+        "dq_rmse_deg_s": 99.83,
+        "tau_rmse_nm": 99.03
+      },
+      "optimizer_stats": {
+        "stage1_loss": 0.014489,
+        "stage2_loss": 0.014329,
+        "stage1_nfev": 912,
+        "stage2_nfev": 5,
+        "jacobian_condition_number": 11.58,
+        "param_sensitivity_norms": {
+          "damping_scale": 6.853,
+          "frictionloss_scale": 8.165,
+          "armature_scale": 4.931,
+          "mass_scale": 11.087,
+          "kp_scale": 48.265,
+          "actuator_delay_ms": 8.414
+        },
+        "max_collinear_pair": [
+          "damping_scale",
+          "kp_scale",
+          0.8482
+        ]
+      }
+    }
+  ]
+}
