@@ -69,7 +69,7 @@ uv sync --python 3.12 --extra dev
 # 2. 공식 Franka Emika Panda MJCF 내려받기 (third_party/)
 uv run python scripts/fetch_assets.py
 
-# 3. 단위·통합 테스트 및 커버리지 검증 (5 passed, 92% coverage)
+# 3. 단위·통합 테스트 및 커버리지 검증 (7 passed, 92% coverage — Panda 7-DoF + 커스텀 2-DoF 포함)
 uv run pytest -v --cov=sysid_bench --cov-report=term-missing
 
 # 4. 전체 3-Noise × 3-Seed SysID 벤치마크 및 Before/After MP4 생성

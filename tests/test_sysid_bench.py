@@ -10,7 +10,7 @@ import numpy as np
 
 from sysid_bench.benchmark import DEFAULT_TRUE_PARAMS, compute_param_errors_pct, run_sysid_ablation_benchmark
 from sysid_bench.cli import main as cli_main
-from sysid_bench.config import SysIdParams, default_panda_spec
+from sysid_bench.config import RobotSpec, SysIdParams, default_panda_spec
 from sysid_bench.excitation import generate_held_out_validation, generate_multisine_excitation
 from sysid_bench.optimizer import run_hybrid_sysid
 from sysid_bench.simulator import (
@@ -164,3 +164,90 @@ def test_cli_fast_end_to_end(tmp_path: Path) -> None:
     assert (tmp_path / "calibrated_model.xml").exists()
     assert (tmp_path / "sysid_trajectory_fit.png").exists()
     assert (tmp_path / "parameter_recovery_and_noise.png").exists()
+
+
+def test_robot_agnostic_custom_2dof_arm_sysid(tmp_path: Path) -> None:
+    """Verify the pipeline generalizes to an arbitrary custom MJCF (2-DoF arm) via RobotSpec."""
+    mjcf = """<mujoco model="planar_2dof">
+  <compiler angle="radian"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <worldbody>
+    <body name="link1" pos="0 0 0.5">
+      <inertial pos="0 0 -0.15" mass="1.6" diaginertia="0.025 0.025 0.006"/>
+      <joint name="j1" type="hinge" axis="0 1 0" damping="1.2" frictionloss="0.6" armature="0.08" range="-2.5 2.5"/>
+      <geom type="capsule" fromto="0 0 0 0 0 -0.30" size="0.035"/>
+      <body name="link2" pos="0 0 -0.30">
+        <inertial pos="0 0 -0.12" mass="1.1" diaginertia="0.015 0.015 0.004"/>
+        <joint name="j2" type="hinge" axis="0 1 0" damping="0.8" frictionloss="0.4" armature="0.05" range="-2.5 2.5"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.24" size="0.028"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <general name="a1" joint="j1" gaintype="fixed" biastype="affine" gainprm="60 0 0" biasprm="0 -60 -5"/>
+    <general name="a2" joint="j2" gaintype="fixed" biastype="affine" gainprm="40 0 0" biasprm="0 -40 -3.5"/>
+  </actuator>
+</mujoco>
+"""
+    xml_in = tmp_path / "planar_2dof.xml"
+    xml_in.write_text(mjcf, encoding="utf-8")
+
+    robot = RobotSpec(
+        name="planar_2dof",
+        scene_xml=xml_in,
+        joint_names=("j1", "j2"),
+        actuator_names=("a1", "a2"),
+        home_qpos=(0.25, -0.35),
+        nominal_kp=(60.0, 40.0),
+        nominal_kd=(5.0, 3.5),
+        nominal_damping=(1.2, 0.8),
+        nominal_frictionloss=(0.6, 0.4),
+        nominal_armature=(0.08, 0.05),
+    )
+    true_params = SysIdParams(
+        damping_scale=1.6,
+        frictionloss_scale=1.8,
+        armature_scale=1.5,
+        mass_scale=1.15,
+        kp_scale=0.82,
+        actuator_delay_ms=10.0,
+    )
+    train_traj = generate_multisine_excitation(robot, duration_s=1.8, seed=21)
+    val_traj = generate_held_out_validation(robot, duration_s=1.8, seed=88)
+
+    true_m = build_robot_model(robot, true_params)
+    true_s = capture_base_snapshot(true_m, robot)
+    target_train, _ = rollout_trajectory(true_m, true_s, robot, train_traj, delay_ms=true_params.actuator_delay_ms)
+    target_val, _ = rollout_trajectory(true_m, true_s, robot, val_traj, delay_ms=true_params.actuator_delay_ms)
+
+    nom_m = build_robot_model(robot, SysIdParams())
+    nom_s = capture_base_snapshot(nom_m, robot)
+    nom_val, _ = rollout_trajectory(nom_m, nom_s, robot, val_traj, delay_ms=0.0)
+    nom_rmse = compute_telemetry_rmse(target_val, nom_val)
+
+    opt = run_hybrid_sysid(
+        robot,
+        train_traj,
+        target_train,
+        seed=42,
+        workers=1,
+        de_maxiter=8,
+        de_popsize=5,
+        ls_max_nfev=35,
+    )
+    apply_params_inplace(nom_m, nom_s, robot, opt.params)
+    cal_val, _ = rollout_trajectory(nom_m, nom_s, robot, val_traj, delay_ms=opt.params.actuator_delay_ms)
+    cal_rmse = compute_telemetry_rmse(target_val, cal_val)
+
+    assert cal_rmse["q_rmse_deg"] < nom_rmse["q_rmse_deg"] * 0.25
+    exported = export_calibrated_mjcf(robot, opt.params, tmp_path / "planar_2dof_calibrated.xml")
+    assert mujoco.MjModel.from_xml_path(str(exported)).nq == 2
+
+
+def test_lerobot_adapter_rejects_empty_file(tmp_path: Path) -> None:
+    import pytest
+
+    empty_jsonl = tmp_path / "empty.jsonl"
+    empty_jsonl.write_text("", encoding="utf-8")
+    with pytest.raises(ValueError):
+        load_lerobot_csv_or_jsonl(empty_jsonl, joint_names=("j1", "j2"))
